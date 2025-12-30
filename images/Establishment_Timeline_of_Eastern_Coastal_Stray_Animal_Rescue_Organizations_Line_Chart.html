@@ -1,0 +1,76 @@
+<!--
+	此示例下载自 https://echarts.apache.org/examples/zh/editor.html?c=line-smooth&code=bZLNSsNAEMfvgu-w4CGXIc3sph-JePAZPJYeQrvVQOyWdKsN0pMn38BX8FLEU1H0aYr2MZzJtOtFwvKbXf75Mfvh5r50M3WhHk5PlBq7ytW5GkZn0-lgnCTRCFSno_abr5_PzW77sX96278-7rbv3y_PVPMvPFaXq3KRi0Ip38xtrqJx4e21q5sIZHlS-ILVmGUmAkYq6Ap6gr5gIMgIOqFGWqBAC9hCYAuBLQS2ENhCYAtBLCgWFAuKBcWCYkGxoFhQLCgWFIsWixaLFos20Yh3uW732vx3HHdFtbTRX2hh69JSaiipQzgcUwIYdyEJnwkzrjDugY5NO-dc2tZpnNLoQg8wAW1AI2Af0IChOgM9oMXR4TZCX1U5s8croq5unfM3ufL10oZFjlz5pqJ4aDO8lfBUQlyp-3LCEnNcWUvRgs5pff4L&enc=deflate
+	⚠ 请注意，该图表不是 Apache ECharts 官方示例，而是由用户代码生成的。请注意鉴别其内容。
+-->
+<!DOCTYPE html>
+<html lang="en" style="height: 100%">
+<head>
+  <meta charset="utf-8">
+</head>
+<body style="height: 100%; margin: 0">
+  <div id="container" style="height: 100%"></div>
+
+  
+  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  
+  <!-- Uncomment this line if you want to dataTool extension
+  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5/dist/extension/dataTool.min.js"></script>
+  -->
+  <!-- Uncomment this line if you want to use gl extension
+  <script type="text/javascript" src="https://echarts.apache.org/zh/js/vendors/echarts-gl/dist/echarts-gl.min.js"></script>
+  -->
+  <!-- Uncomment this line if you want to echarts-stat extension
+  <script type="text/javascript" src="https://echarts.apache.org/zh/js/vendors/echarts-stat/dist/ecStat.min.js"></script>
+  -->
+  <!-- Uncomment this line if you want to echarts-graph-modularity extension
+  <script type="text/javascript" src="https://echarts.apache.org/zh/js/vendors/echarts-graph-modularity/dist/echarts-graph-modularity.min.js"></script>
+  -->
+  <!-- Uncomment this line if you want to use map
+  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@4.9.0/map/js/world.js"></script>
+  -->
+  <!-- Uncomment these two lines if you want to use bmap extension
+  <script type="text/javascript" src="https://api.map.baidu.com/api?v=3.0&ak=YOUR_API_KEY"></script>
+  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5/dist/extension/bmap.min.js"></script>
+  -->
+
+  <script type="text/javascript">
+    var dom = document.getElementById('container');
+    var myChart = echarts.init(dom, null, {
+      renderer: 'canvas',
+      useDirtyRect: false
+    });
+    var app = {};
+    
+    var option;
+
+    option = {
+  color: ['#ff8c00'], // 设置主色调为橘色
+  
+  xAxis: {
+    type: 'category',
+    data: ['1993','1994','1995','1996','1997','1998','1999','2000','2001','2002','2003','2004','2005','2006','2007','2008','2009','2010','2011','2012','2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023']
+  },
+  yAxis: {
+    type: 'value'
+  },
+  series: [
+    {
+      data: [0,1.5,0,0,0,0,0,3.5,0,0,0,3.5,1.6,2.3,0,0,1.5,4.3,0,4.4,4.5,6,10,23,21,17,13,33,29,28,23],
+      type: 'line',
+      smooth: true,
+      lineStyle: {
+        color: '#ff8c00',
+        width: 3
+      }
+    }
+  ]
+};
+
+    if (option && typeof option === 'object') {
+      myChart.setOption(option);
+    }
+
+    window.addEventListener('resize', myChart.resize);
+  </script>
+</body>
+</html>

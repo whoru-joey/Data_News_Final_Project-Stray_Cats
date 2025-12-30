@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>从"小白"到千千万：流浪猫的数据故事</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 主色调：橙黄色调 */
+        :root {
+            --primary: #FF8C42; /* 主橙色 */
+            --primary-dark: #E67E22;
+            --primary-light: #FFB347;
+            --secondary: #FFD166; /* 浅黄 */
+            --dark: #333333;
+            --light: #F9F9F9;
+            --gray: #777;
+            --light-gray: #EEE;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background-color: #fff;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* 头部 */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* 英雄区域 */
+        .hero {
+            padding: 4rem 0;
+            background: linear-gradient(rgba(255, 140, 66, 0.05), rgba(255, 140, 66, 0.1));
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .story-box {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 900px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--primary);
+        }
+
+        .cat-images {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 2rem 0;
+        }
+
+        .cat-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 3px solid var(--secondary);
+            transition: transform 0.3s;
+        }
+
+        .cat-img:hover {
+            transform: scale(1.05);
+        }
+
+        /* 章节样式 */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-subtitle {
+            color: var(--gray);
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        /* 卡片样式 */
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 2rem;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1.2rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        /* 网格布局 */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        /* 数据可视化区域 */
+        .data-viz {
+            background-color: #fff4e9;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            border-left: 5px solid var(--primary);
+        }
+
+        .chart-placeholder {
+            background-color: #e9ecef;
+            height: 300px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            margin: 1.5rem 0;
+        }
+
+        /* TNR指南 */
+        .tnr-steps {
+            counter-reset: step-counter;
+            margin: 2rem 0;
+        }
+
+        .tnr-step {
+            background-color: white;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .tnr-step:before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            left: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: var(--primary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* 图片画廊 */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            height: 200px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* 引用样式 */
+        blockquote {
+            border-left: 4px solid var(--primary);
+            padding-left: 1.5rem;
+            margin: 2rem 0;
+            font-style: italic;
+            color: var(--gray);
+            background-color: rgba(255, 140, 66, 0.05);
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* 按钮 */
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(230, 126, 34, 0.3);
+        }
+
+        /* 页脚 */
+        footer {
+            background-color: #222;
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--primary-light);
+            margin-bottom: 1.5rem;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 140, 66, 0.3);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+            
+            .mobile-nav {
+                display: none;
+            }
+            
+            .mobile-nav.active {
+                display: block;
+            }
+        }
+
+
+        .hazards-grid-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 2rem 0;
+        }
+
+        /* 平板：2列布局 */
+        @media (max-width: 992px) {
+            .hazards-grid-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* 小屏幕：1列布局 */
+        @media (max-width: 768px) {
+            .hazards-grid-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 可选：卡片高度一致 */
+        .hazards-grid-container .card {
+            height: 50%;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hazards-grid-container .card-body {
+            flex-grow: 1;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-paw"></i>
+                    <span>流浪猫数据新闻</span>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav class="mobile-nav" id="mobileNav">
+                    <ul>
+                        <li><a href="#story">小白的故事</a></li>
+                        <li><a href="#data">数据放大镜</a></li>
+                        <li><a href="#debate">绝育VS捕杀</a></li>
+                        <li><a href="#rescue">爱的供养</a></li>
+                        <li><a href="#solution">终极教程</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域/小白故事引入 -->
+    <section class="hero" id="story">
+        <div class="container">
+            <h1>从"小白"到千千万:<br>关于流浪的它们</h1>
+            <p class="hero-subtitle">一只校园流浪猫的故事，折射出全国5000万流浪猫的生存现状与困境。<br>作为个体的我们，该了解什么？又能做什么？</p>
+            
+            <div class="cat-images">
+                <img src="images/story1.png" class="cat-img" alt="流浪猫小白在校园里">
+                <img src="images/story2.png" class="cat-img" alt="小白与粉丝互动">
+                <img src="images/story3.png" class="cat-img" alt="小白躺在树下休息">
+                <img src="images/story4.png" class="cat-img" alt="小白被送往医院">
+                <img src="images/story5.png" class="cat-img" alt="小白手术后的状态">
+            </div>
+            
+            <div class="story-box">
+                <h3><i class="fas fa-cat" style="color: #FF8C42; margin-right: 10px;"></i>你好，我叫小白</h3>
+                <p>作为一只校园流浪猫，我一直是流浪猫榜上之星，备受大家关注。我甚至还有粉丝群呢。</p>
+                <p>有一天，我正躺在树下小憩，看到了我的粉丝头子，正提着一个小房子向我走来...</p>
+                <p>等我反应过来的时候，我已经躺在冰冷的手术台上。醒来后，我已经变成了小太监！</p>
+                <p>殊不知这是噩梦的开始，粉丝头子貌似好心办了坏事，我还没修养好就被放归了学校...</p>
+                <p><strong>小白的故事并非个例：</strong></p>
+                <p><strong>在城市的各个角落，无数"小白"正面临着生存危机，而其背后是一组触目惊心的数据。</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 数据放大镜部分 -->
+    <section id="data" style="background-color: #f9f9f9;">
+        <div class="container">
+            <div class="section-title">
+                <h2>PART 01 放大镜：小白千千万</h2>
+            </div>
+            <p class="section-subtitle">流浪猫基数庞大、繁殖迅速，构成了复杂的社会与生态问题</p>
+            
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-cat" style="margin-right: 10px;"></i>野猫≠流浪猫
+                </div>
+                <div class="card-body">
+                    <p><strong>野猫和流浪猫并非同一类群体，二者有着本质区别。</strong></p>
+                    <br>
+                    <ul style="list-style-type: none; padding-left: 0;">
+                        <li style="margin-bottom: 1rem;"><strong>野猫</strong>是野生的猫科种群，生来就在野外生存，从未被人类饲养过，野性十足，会主动远离人类，依靠自身捕猎生存，对人类基本无依赖，也极少出现在居民区。</li>
+                        <li><strong>流浪猫</strong>大多是曾被人类家养的宠物猫，或是家养猫的后代，因走失、遗弃等原因流落街头，本质是「有家不能回的家猫」，它们对人类有一定亲近度，会依赖人类投喂存活，也是主要出现在城市居民区、形成聚集的群体。</li>
+                    </ul>
+
+                    <div class="cat-comparison" style="display: flex; justify-content: center; gap: 40px; margin: 30px 0;">
+                        <figure style="text-align: center; margin: 0; flex: 0 0 auto;">
+                            <img src="images/Stray_Cat​.png" alt="流浪猫示例" style="width: 220px; height: 180px; object-fit: cover; border-radius: 8px; border: 2px solid #FFD166;">
+                            <figcaption style="margin-top: 10px; font-size: 0.9em; color: #777; text-align: center;">流浪猫</figcaption>
+                        </figure>
+                        <figure style="text-align: center; margin: 0; flex: 0 0 auto;">
+                            <img src="images/Feral_Cat​.png" alt="野猫示例" style="width: 220px; height: 180px; object-fit: cover; border-radius: 8px; border: 2px solid #FFD166;">
+                            <figcaption style="margin-top: 10px; font-size: 0.9em; color: #777; text-align: center;">野猫</figcaption>
+                        </figure>
+                    </div>
+                </div>                
+
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-users" style="margin-right: 10px;"></i>流浪猫家族：你认识我们吗？我们又从哪来？
+                </div>
+                <div class="card-body">
+                    <p>流浪猫的种类繁杂多样，我们常见的流浪猫里，有狸花猫、三花猫、玳瑁猫、黑白奶牛猫等本土田园猫，也有布偶、英短等各类品种猫。田园猫的流浪多是意外走失，品种猫的流浪却几乎都是"人为弃养"的锅，且品种猫野外生存能力薄弱，流浪后的处境也更为艰难。</p>
+                    
+                    <div class="cat-gallery" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: 30px 0;">
+                        <figure style="text-align: center; margin: 0;">
+                            <img src="images/catagory/1.png" alt="橘猫" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px; border: 2px solid #FFD166;">
+                            <figcaption style="margin-top: 8px; font-size: 0.9em; color: #777;">橘猫</figcaption>
+                        </figure>
+                        <figure style="text-align: center; margin: 0;">
+                            <img src="images/catagory/2.png" alt="三花猫" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px; border: 2px solid #FFD166;">
+                            <figcaption style="margin-top: 8px; font-size: 0.9em; color: #777;">三花猫</figcaption>
+                        </figure>
+                        <figure style="text-align: center; margin: 0;">
+                            <img src="images/catagory/3.png" alt="玳瑁猫" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px; border: 2px solid #FFD166;">
+                            <figcaption style="margin-top: 8px; font-size: 0.9em; color: #777;">玳瑁猫</figcaption>
+                        </figure>
+                        <figure style="text-align: center; margin: 0;">
+                            <img src="images/catagory/4.png" alt="狸花猫" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px; border: 2px solid #FFD166;">
+                            <figcaption style="margin-top: 8px; font-size: 0.9em; color: #777;">狸花猫</figcaption>
+                        </figure>
+                        <figure style="text-align: center; margin: 0;">
+                            <img src="images/catagory/5.png" alt="黑猫" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px; border: 2px solid #FFD166;">
+                            <figcaption style="margin-top: 8px; font-size: 0.9em; color: #777;">黑猫</figcaption>
+                        </figure>
+                        <figure style="text-align: center; margin: 0;">
+                            <img src="images/catagory/6.png" alt="白猫" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px; border: 2px solid #FFD166;">
+                            <figcaption style="margin-top: 8px; font-size: 0.9em; color: #777;">白猫</figcaption>
+                        </figure>
+                        <figure style="text-align: center; margin: 0;">
+                            <img src="images/catagory/7.png" alt="奶牛猫" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px; border: 2px solid #FFD166;">
+                            <figcaption style="margin-top: 8px; font-size: 0.9em; color: #777;">奶牛猫</figcaption>
+                        </figure>
+                        <figure style="text-align: center; margin: 0;">
+                            <img src="images/catagory/8.png" alt="其他品种猫" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px; border: 2px solid #FFD166;">
+                            <figcaption style="margin-top: 8px; font-size: 0.9em; color: #777;">其他品种猫</figcaption>
+                        </figure>
+                    </div>
+                    
+                    <p>如今城市里流浪猫数量不断增多，<strong>核心根源也大多源于人为因素：</strong>一部分是宠物主人一时兴起养猫，新鲜感褪去后便随意抛弃；还有不少人因猫咪患病、发情扰民、饲养成本增加等理由，就狠心将其赶出家门。同时，流浪猫缺乏有效的管控和绝育，繁殖速度快，幼崽出生后也只能继续流落街头，一代代繁衍下来，便让流浪猫的群体愈发庞大。此外，还有部分家养猫咪因门窗未关好不慎走失，在陌生环境中难以归家，最终也被迫加入流浪的行列。</p>
+                </div>
+            </div>
+                
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-chart-line" style="margin-right: 10px;"></i>基数大，生得快：喵星人要“占领宇宙”了？
+                </div>
+                <div class="card-body">
+                    <p><strong>而人为弃养带来的流浪猫基数，又因猫咪惊人的繁殖速度进一步加剧，让流浪猫的数量陷入恶性循环。</strong></p>
+                    <div style="margin: 1.5rem 0; border: 1px solid #eee; border-radius: 8px; overflow: hidden;">
+                        <iframe src="images/Stray_Cat_Reproduction.html" 
+                                style="width: 50%; height: 400px; border: none; display: block; margin: 0 auto;"
+                                title="流浪猫繁殖速度图表：显示一对猫夫妇9年后可达千万后代">
+                        </iframe>
+                        <p style="text-align: center; margin-top: 10px; font-size: 0.9em; color: #777;">
+                            流浪猫繁殖速度估算
+                        </p>
+                    </div>
+
+                    <p>外网有一组触目惊心的测算数据：一对成年猫咪夫妇，一年可繁育2窝幼崽，每窝平均存活2.8只，仅需9年时间，其后代数量就能突破千万只！这指数增长速度，照此下去，真要让“喵星人统治地球”的梗成真了！</p>
+            
+                    <p><br></p>
+                    <p>而这一情况也有权威数据佐证，根据《2024 年中国宠物行业白皮书》及相关研究显示，中国流浪动物总量约为 4000 万至 1 亿只，其中 2022 年流浪猫数量就达到 2000 万只，每年新增的流浪动物更是超过 1000 万只；全球范围内，中国流浪动物数量占比约 20%，也是全球流浪动物问题最突出的国家之一。动物保护专家汤永豪也曾直言：“一只健康的流浪母猫，一年最多可生育 3 胎，每胎 2-6 只，即便野外幼猫存活率仅约 30%，整体数量依旧会持续攀升。”</p>
+                    <p><br></p>
+                    <p><strong>足以见得，数量基数庞大、繁殖速度极快，已是流浪猫群体的核心特征。</strong></p>
+                    <p><br></p>
+                    <div style="text-align: center; margin: 1rem 0;">
+                        <img src="images/Cats_Rule_the World.png" alt="地球被猫咪占领的想象图" style="width: 150px; border-radius: 8px;">
+                        <p style="margin-top: 8px; font-size: 0.9em; color: #777;">喵星人统治地球！</p>
+                    </div>
+                </div>
+            </div>
+                
+
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-heartbeat" style="margin-right: 10px;"></i>风险重重：流浪的代价太沉重
+                </div>
+                <div class="card-body">
+                    <p><strong>对猫来说，流浪=短寿。</strong></p>
+                    <p><br></p>
+                    <p>2025年《中国宠物白皮书》显示，流浪猫平均寿命仅3-5年，连家养猫（12-15年）的零头都不到——没吃没住没医疗，活着全靠运气。</p>
+
+                    <div style="margin: 1.5rem 0; border: 1px solid #eee; border-radius: 8px; overflow: hidden; text-align: center;">
+                        <iframe src="images/Lifespan_Comparison_Stray_vs_Domestic_Cats.html" 
+                                style="width: 60%; height: 350px; border: none; display: block; margin: 0 auto;"
+                                title="流浪猫与家养猫寿命对比：流浪猫平均寿命3-5年，家养猫12-15年">
+                        </iframe>
+                        <p style="text-align: center; margin-top: 10px; font-size: 0.9em; color: #777;">
+                            家养猫和流浪猫的平均寿命对比图
+                        </p>
+                    </div>                    
+                    <br>
+                    <h4><i class="fas fa-exclamation-triangle" style="color: #FF8C42; margin-right: 10px;"></i>而流浪猫带来的负面影响不止关乎其自身，对人类的生活而言，数量过多的流浪猫也会造成诸多困扰与危害！</h4>
+                        <div style="text-align: center; margin: 2rem 0;">
+                            <img src="images/threats.png" alt="流浪猫危害图示" style="max-width: 30%; border-radius: 8px;">
+                            <p style="margin-top: 10px; font-size: 0.9em; color: #777;">过多的流浪猫带来的对人类的负面影响</p>
+                        </div>
+
+                    <!-- 网格容器 -->
+                    <div class="hazards-grid-container">
+                        <!-- 卡片1 -->
+                        <div class="card">
+                            <div class="card-body">
+                                <h5>1. 传播疾病风险</h5>
+                                <p>流浪猫的生存环境复杂且缺乏稳定的健康管理，是多种病原体的潜在携带者和传播者。其中，狂犬病病毒的危害最为严重，一旦通过抓咬传染给人类，病死率极高；弓形虫则可通过猫的粪便污染水源、食物，或直接接触传播，孕妇感染后还可能影响胎儿健康；猫瘟病毒虽然主要在猫科动物间传播，但存在跨物种传播的潜在风险；此外，流浪猫身上常携带跳蚤、蜱虫、蛔虫等各类寄生虫，这些寄生虫不仅会让猫自身患病，也可能叮咬人类或污染生活环境，引发皮肤炎症、肠道不适等问题。</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 卡片2 -->
+                        <div class="card">
+                            <div class="card-body">
+                                <h5>2. 公共安全隐患</h5>
+                                <p>流浪猫长期处于野外生存状态，对人类的警惕性较高，在感受到威胁、护食或者处于繁殖期时，可能会主动攻击人类，尤其是老人、儿童等抵抗力较弱的群体，容易被抓伤、咬伤。同时，流浪猫还会干扰交通秩序，它们经常穿梭于马路、停车场等区域觅食或活动，不仅容易被车辆撞伤，也可能突然窜出引发驾驶员紧急避让，进而造成交通事故，威胁行人和驾乘人员的安全。</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 卡片3 -->
+                        <div class="card">
+                            <div class="card-body">
+                                <h5>3. 环境卫生问题</h5>
+                                <p>大量流浪猫聚集会产生大量的粪便和尿液，这些排泄物往往被随意遗留 在居民区的绿化带、楼道角落、公共座椅等区域，不仅会散发出难闻的异味，破坏公共空间的整洁度，还会成为细菌、病毒滋生的温床。这些病菌和污染物可能随着扬尘、雨水扩散，污染周边的土壤和水源，进而影响居民的生活环境和身体健康。</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 卡片4 -->
+                        <div class="card">
+                            <div class="card-body">
+                                <h5>4. 影响生活质量</h5>
+                                <p>流浪猫在夜间的活动会产生较大噪音，比如发情期的嚎叫、争抢食物时的打斗声等，这些声音会严重影响周边居民的夜间休息，降低睡眠质量。除此之外，流浪猫还可能出现损坏财物的行为，它们会为了磨爪、筑巢而抓挠居民楼的门窗、外墙、家具，或是啃咬绿化带里的植物、社区内的线缆等，给居民和公共设施带来不必要的损失。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <p><strong>而流浪猫数量一旦超出生态环境的承载能力，还会对自然生态带来不可忽视的潜在风险！</strong></p>
+                    <br>
+                    <p>流浪猫作为半野生食肉动物，具备较强的捕猎本能，会大量捕食鸟类、鼠类、蛙类、昆虫等本土小型脊椎动物与无脊椎动物，对城市及周边的生态平衡造成破坏。尤其是在公园、湿地、城郊林地等生态敏感区域，流浪猫的无序捕猎会导致部分本土物种数量下降，打破当地原有的食物链结构，影响生物多样性。此外，流浪猫携带的寄生虫、病菌还可能传播给野生动物，进一步加剧生态系统的潜在风险。</p>
+                    <br>
+                <div class="grid" style="grid-template-columns: repeat(2, 1fr); gap: 20px; margin: 2rem 0;">
+                    <div style="text-align: center;">
+                        <img src="images/Hunting_Leaderboard.png" alt="流浪猫捕猎对象排行榜" style="width: 60%; max-width: 250px; border-radius: 8px;">
+                        <p style="margin-top: 10px; font-size: 0.9em; color: #777;">流浪猫狩猎对象排行榜</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <img src="images/hunt.png" alt="流浪猫捕猎" style="width: 60%; max-width: 250px; border-radius: 8px;">
+                        <p style="margin-top: 10px; font-size: 0.9em; color: #777;">流浪猫捕猎</p>
+                    </div>
+                </div>
+
+                    <br>
+                    <div>
+                        <p>美国《野生动物管理》杂志的一篇文章就指出在因猫的捕猎而受伤的动物中，有80%的鸟类和70%的哺乳类动物最终还是难逃死亡的厄运。这使猫成为了野生动物的一大重要天敌。据《自然通讯》杂志的统计，过去五百年时间里，有33个物种的灭绝被认为与猫的捕猎有关。美国史密森尼候鸟研究中心的研究结果也表明，流浪猫在过去五百年时间里已经造成了63个物种的灭绝。</p>
+                    </div>
+                    <br>
+                    <div><p><strong>这样来看，流浪的喵星人再可爱，也不能忽视了过多的它们带来的各种潜在风险啊！</strong></p></div>
+
+                    
+
+
+                
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 绝育VS捕杀辩论部分 -->
+    <section id="debate">
+        <div class="container">
+            <div class="section-title">
+                <h2>PART 02 扩音器：绝育还是捕杀？网友吵翻了</h2>
+            </div>
+            <p class="section-subtitle">我们爬取了微博、小红书近3000条评论，发现大家分成了两派："无害化处理(捕杀)" vs "绝育放归(TNR)"</p>
+            
+
+            <div class="grid" style="grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 2rem 0;">
+                <!-- 微博图表 -->
+                <div class="card">
+                    <div class="card-body">
+                        <h5>微博平台数据</h5>
+                        <div style="margin: 1rem 0; border: 1px solid #eee; border-radius: 8px; overflow: hidden;">
+                            <iframe src="images/Weibo.html" 
+                                    style="width: 100%; height: 300px; border: none; display: block;"
+                                    title="微博平台部分用户对流浪猫治理的情感倾向">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 一手数据总图表 -->
+                <div class="card">
+                    <div class="card-body">
+                        <h5>数据总览对比</h5>
+                        <div style="margin: 1rem 0; border: 1px solid #eee; border-radius: 8px; overflow: hidden;">
+                            <iframe src="images/First_Hand.html" 
+                                    style="width: 100%; height: 300px; border: none; display: block;"
+                                    title="微博和小红书平台网友评论数量与情感倾向分布图">
+                            </iframe>
+                        </div>
+                        <p style="text-align: center; margin-top: 10px; font-size: 0.9em; color: #777;">
+                            微博和小红书平台网友评论数量与情感倾向分布图，其中橙色为微博平台，黄色为小红书平台
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- 小红书图表 -->
+                <div class="card">
+                    <div class="card-body">
+                        <h5>小红书平台数据分析</h5>
+                        <div style="margin: 1rem 0; border: 1px solid #eee; border-radius: 8px; overflow: hidden;">
+                            <iframe src="images/Red.html" 
+                                    style="width: 100%; height: 300px; border: none; display: block;"
+                                    title="小红书平台部分用户对流浪猫治理的情感倾向">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p>经过对两大平台近3000条相关评论的总体情感倾向进行梳理统计后不难发现，无论是哪类平台，网友们对于流浪猫治理坚持采取“绝育放归（TNR）”方式的呼声，都要远远高于对流浪猫进行无害化处理的声音，两种治理方式的支持声量呈现出明显的悬殊差距。</p>
+            <p><br></p>
+            <p>微博平台的用户评论，整体以坚定支持“绝育放归”为主导态度，对于流浪猫的“无害化处理”方式接受度普遍偏低。这一鲜明的态度倾向，根源在于微博的用户群体以青年群体为主体，这类群体普遍树立了“人道优先”的动物伦理观念，更认可以温和、人道的方式对待流浪猫。“绝育放归”的治理理念，恰好契合了这一核心诉求，极易在微博平台引发用户的情感共鸣与集体认同，但与此同时我们也需要保持理性认知，警惕在舆论热议的过程中，部分极端动物保护主义的片面观点被不断放大，进而影响对流浪猫治理问题的客观判断。</p>
+            <p><br></p>
+            <p>而小红书平台的核心用户群体以年轻女性为主，该群体在探讨“控制流浪猫数量”这一核心问题时，情感倾向同样鲜明地偏向积极且人道的“绝育放归”模式，这一选择与该群体本身对流浪动物具备的高共情能力、柔软的同理心高度契合。这份积极的情感倾向并非凭空产生，一方面是受小红书平台本身浓厚的萌宠分享、动物救助类内容氛围的深度影响，平台内大量暖心的救助案例、科学的喂养知识，潜移默化地引导着用户的认知；另一方面也直观反映出当下年轻群体对于流浪动物治理的核心诉求——摒弃简单粗暴的处理方式，更推崇兼具人性化与科学性的长效治理手段。</p>
+            <p><br></p>
+
+            <p><strong>结合对用户评论的情感倾向分析，我们针对性生成两类核心词云图，一类为支持绝育放归（TNR） 群体的观点词云，一类为支持无害化处理群体的观点词云，以此清晰展现不同立场用户对于流浪猫问题的核心态度与关注焦点。</strong></p>
+            <p><br></p>
+
+            <div class="grid" style="grid-template-columns: repeat(2, 1fr); gap: 20px; margin: 2rem 0;">
+                <!-- 支持TNR群体词云图 -->
+                <div class="card">
+                    <div class="card-header" style="background-color: #4CAF50;">
+                        <i class="fas fa-heart" style="margin-right: 10px;"></i>支持TNR（绝育放归）群体的观点词云
+                    </div>
+                    <div class="card-body">
+                        <p>支持绝育放归（TNR）群体的观点词云中，"绝育""放归""救助""领养"是核心关键词，同时出现"公益""医院""免费""母猫"等关联词汇，体现出该群体的核心态度：<br><strong>主张通过绝育、领养等人道方式治理流浪猫，同时关注流浪猫的医疗救助、公益支持等具体落地手段，倾向以温和、可持续的方式兼顾流浪猫生存与数量控制。</strong></p>
+                        <p><br></p>
+                        <div style="text-align: center; margin: 1rem 0;">
+                            <div style="border: 1px solid #eee; border-radius: 8px; padding: 15px; background: white; height: 320px; display: flex; align-items: center; justify-content: center;">
+                                <object type="image/svg+xml" 
+                                        data="images/Optimistic_Word_ Cloud.svg" 
+                                        style="width: 100%; height: 100%;"
+                                        title="正面情感词云：绝育、放归、救助、领养等关键词">
+                                    您的浏览器不支持SVG，请查看图片版本：
+                                    <img src="images/Optimistic_Word_ Cloud_Picture.png" alt="正面情感词云图" style="width: 100%; height: 100%; object-fit: contain;">
+                                </object>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 0.9em; color: #777; font-weight: 600;">支持TNR（绝育放归）群体的观点词云图</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 支持无害化处理群体词云图 -->
+                <div class="card">
+                    <div class="card-header" style="background-color: #f44336;">
+                        <i class="fas fa-ban" style="margin-right: 10px;"></i>支持无害化处理群体的观点词云
+                    </div>
+                    <div class="card-body">
+                        <p>主张通过绝育、领养等人道方式治理流浪猫，同时关注流浪猫的医疗救助、公益支持等具体落地手段，倾向以温和、可持续的方式兼顾流浪猫生存与数量控制。<br><strong>认为需通过捕杀、无害化处理才能快速有效地控制流浪猫数量，同时批判弃养、散养等人为失责行为，倾向以直接手段解决流浪猫带来的现实问题。</strong></p>
+                        <p><br></p>
+                        <div style="text-align: center; margin: 1rem 0;">
+                            <div style="border: 1px solid #eee; border-radius: 8px; padding: 15px; background: white; height: 320px; display: flex; align-items: center; justify-content: center;">
+                                <object type="image/svg+xml" 
+                                        data="images/Negative_Word_ Cloud.svg" 
+                                        style="width: 100%; height: 100%;"
+                                        title="负面情感词云：捕杀、生态、威胁、控制等关键词">
+                                    您的浏览器不支持SVG，请查看图片版本：
+                                    <img src="images/Negative_Word_ Cloud_Picture.png" alt="负面情感词云图" style="width: 100%; height: 100%; object-fit: contain;">
+                                </object>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 0.9em; color: #777; font-weight: 600;">支持无害化处理群体的观点词云图</p>
+                            <p><br></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="data-viz">
+                <h4><i class="fas fa-info-circle" style="color: #FF8C42; margin-right: 10px;"></i>TNR是什么？</h4>
+                <p>官方来说，<strong>TNR (Trap-Neuter-Return，诱捕、绝育、放归)</strong>是国际公认的人道管理方式，核心流程包括诱捕、绝育手术(含耳标标记)、术后休养、放归原区域及长期监测。</p>
+                <p><br>简单说就是先把流浪猫安全抓到，带它做绝育手术，等恢复好之后，再把它放回到原本生活的区域。</p>
+                <br>
+                <div style="text-align: center; margin: 2rem 0;">
+                    <img src="images/Flowchart_of_TNR.png" alt="TNR流程图" style="max-width: 50%; border-radius: 8px;">
+                    <p style="margin-top: 10px; font-size: 0.9em; color: #777;">TNR（诱捕-绝育-放归）流程图</p>
+                </div>
+
+                <p><br></p>
+                <p>这么做的目的，是通过绝育从根源上减少流浪猫的繁殖，慢慢控制流浪猫的数量，既不用伤害这些小动物，也能避免流浪猫 “越生越多” 带来的环境、卫生问题；放归后，还需对绝育的流浪猫长期监测，它们还会留在原本的领地，能减少新的流浪猫闯入，相当于给这片区域 “稳定住流浪猫的数量”。</p>
+                <blockquote>
+                    <strong>重点提醒：TNR可不是“一抓一阉一放了之”！</strong>
+                </blockquote>
+                <p>像小白这样的流浪猫，正是“粗放式放归”的典型受害者——好心人为了帮它活下去才参与救助，却因为不了解科学TNR的流程，反而让它陷入了险境。而我们在分析用户观点的过程中也发现：不少爱猫人士和小白的支持者，都和小白的这些粉丝一样存在共同的困扰：</p>
+                <br>
+                <p><strong>有救助的热心和善意，却不懂如何科学地执行TNR</strong></p>
+                <br>
+                <p>那么问题来了，爱猫人士们应该如何正确进行TNR呢？</p>
+                <br>
+
+                <h5 style="margin-top: 1.5rem;">下面这份“TNR操作指南”，请收好：</h5>
+                <div class="tnr-steps">
+                    <div class="tnr-step">
+                        <h6>术前：准备与评估</h6>
+                        <p>①健康初筛：观察猫咪精神状态，排查外伤、皮肤病等明显问题，避免病弱猫直接手术。<br>②安全抓捕：用专用诱捕笼，避免徒手抓挠；抓捕后转移至透气笼具，减少应激。<br>③术前检查：送宠物医院做基础体检，含血常规、传染病筛查，确保猫咪身体耐受手术。<br>④术前准备：术前12小时禁食、4小时禁水，提前与医院确认手术时间及术后护理要求。</p>
+                    </div>
+                    <div class="tnr-step">
+                        <h6>术后：护理与放归</h6>
+                        <p>①短期护理：术后留院观察1-3天，待猫咪苏醒、伤口无渗血后提供安静环境，避免惊扰。<br>②伤口：每日检查伤口，防止感染<br>③饮食：术后6小时少量喂水，次日恢复正常饮食，可添加营养膏。<br>④行为观察：留意猫咪排便、活动情况，若出现精神萎靡、拒食等异常，立即就医。<br>⑤科学放归：术后7-10天伤口愈合后，放回原抓捕地点<br>⑥剪耳标记：放归前可剪耳，便于后续跟踪。</p>
+                    </div>
+
+                    <p><strong>剪耳核心讲究：公左母右这是国际通用规则！</strong></p>
+                    <div style="display: flex; justify-content: center; gap: 30px; margin: 1rem 0;">
+                        <figure style="text-align: center;">
+                            <img src="images/Ear_Tip_Left.png" alt="公猫剪耳标记示例：左耳有V形剪口" style="width: 150px; border-radius: 8px;">
+                            <figcaption>已绝育公猫：左耳剪口</figcaption>
+                        </figure>
+                        <figure style="text-align: center;">
+                            <img src="images/Ear_Tip_Right.png" alt="母猫剪耳标记示例：右耳有V形剪口" style="width: 150px; border-radius: 8px;">
+                            <figcaption>已绝育母猫：右耳剪口</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 爱的供养部分 -->
+    <section id="rescue" style="background-color: #f9f9f9;">
+        <div class="container">
+            <div class="section-title">
+                <h2>PART 03 爱的供养：谁在帮"小白"？</h2>
+            </div>
+            <p class="section-subtitle">流浪猫的救助之路，从来都离不开各类组织与个体的善意支撑</p>
+            
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i>全国流浪动物组织概况
+                </div>
+                <div class="card-body">
+                    <div class="grid" style="grid-template-columns: repeat(2, 1fr); gap: 30px; margin: 2rem 0;">
+                        <figure style="text-align: center;">
+                            <img src="images/map.png" alt="流浪动物救助组织区域分布概况" style="width: 60%; border-radius: 8px;">
+                            <figcaption style="margin-top: 10px; font-size: 0.9em; color: #777;">流浪动物救助组织区域分布概况</figcaption>
+                        </figure>
+                        <figure style="text-align: center;">
+                            <img src="images/city.png" alt="全国救助组织数量统计" style="width: 70%; border-radius: 8px;">
+                            <figcaption style="margin-top: 10px; font-size: 0.9em; color: #777;">全国救助组织数量统计</figcaption>
+                        </figure>
+                    </div>
+
+                    <p>当我们打开全国流浪动物救助组织分布图可以发现：<strong>专业救助站与公益组织大多集中在东部沿海地区。</strong></p>
+                    
+                    
+                    <div style="margin: 2rem 0; border: 1px solid #eee; border-radius: 8px; overflow: hidden;">
+                        <iframe src="images/National_Rescue_Organization.html" 
+                                style="width: 40%; height: 500px; border: none; display: block; margin: 0 auto;"
+                                title="全国流浪动物救助组织分布概况">
+                        </iframe>
+                        <p style="text-align: center; margin-top: 10px; font-size: 0.9em; color: #777;">
+                            全国流浪动物救助组织分布概况
+                        </p>
+                    </div>
+
+                    <p>进一步观察东部沿海流浪动物救助组织发展脉络，我们发现2015-2023年是组织成立的爆发增长周期，这一阶段的救助组织数量几乎占据了现有总量的70%以上。</p>
+                    <br>
+                    <div style="margin: 2rem 0; border: 1px solid #eee; border-radius: 8px; overflow: hidden;">
+                        <iframe src="images/Establishment_Timeline_of_Eastern_Coastal_Stray_Animal_Rescue_Organizations_Line_Chart.html" 
+                                style="width: 40%; height: 450px; border: none; display: block; margin: 0 auto;"
+                                title="东部沿海地区流浪动物救助组织成立时间趋势图">
+                        </iframe>
+                        <p style="text-align: center; margin-top: 10px; font-size: 0.9em; color: #777;">
+                            东部沿海流浪动物救助组织成立时间折线统计图
+                        </p>
+                    </div>
+
+                    <br>
+                    <p><strong>这“分布集中+爆发增长”的双重现象，背后是多重因素的深度耦合：</strong><br><br>从经济基础来看，东部沿海地区经济发展水平更高，企业捐赠、公益基金支持以及个人捐款的意愿和能力更强，为救助组织的成立与运转提供了必要的资金保障；从需求层面而言，这里人口密度大、城市化进程快，养宠群体规模庞大，流浪猫遗弃、走失问题更为突出，救助需求天然集中；政策层面上，2015年后上海、深圳、杭州等沿海核心城市率先试点流浪动物规范化治理，出台相关管理办法、划定救助责任区，提升了公众对民间救助组织的认可度，让组织注册与运营更顺畅；技术与文化层面，互联网社交平台的普及打破了信息壁垒，“领养代替购买”“科学绝育”等理念通过短视频、公益话题快速传播，聚合了分散的救助力量，再加上部分企业参与公益合作提供场地与物资支持，进一步降低了组织成立门槛。多重利好叠加，既促成了东部沿海成为救助组织的天然聚集地，也推动了2015年后的爆发式增长。</p>
+                    <br>
+                    <div style="text-align: center; margin: 1rem 0;">
+                        <img src="images/creative_texts.png" alt="资金+人口=先天优势" style="max-width: 300px; width: 60%; border-radius: 8px;">
+                    </div>
+                    <br>
+                    <p>但遗憾的是，即便东部沿海的救助组织数量相对较多，其实际救助效能仍显不足。这些组织普遍呈现“小而散”的特征：规模上，多数是仅有几名核心成员的小型团队，缺乏专业管理架构与运营体系；布局上，分布零散且无统筹协调，“各自为战”难以形成规模化合力；资金上，多是依赖创始人自掏腰包与爱心人士零星捐款，无稳定财政支持和可持续筹款渠道；运营上，从抓捕、救治、绝育到领养推广，多靠核心成员热忱与志愿者业余时间支撑，人力精力长期透支。种种限制让绝大多数救助组织常年徘徊在“入不敷出”的窘迫边缘，不少组织因资金断裂、人力不足被迫暂停运营，专业救助力量的短板显而易见。</p>
+
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i>普通公众救助流浪猫概况
+                </div>
+                <div class="card-body">
+                    <p>专业组织之外，普通公众尤其是高校学生、社区居民，是流浪猫救助中不可或缺的补充力量。同时，我们在学校内部进行了问卷调查，重点了解同学们有没有救助过流浪猫的行为
+                        经过整理问卷数据，我们发现，大多数同学的救助方式就是喂养。其中女同学喂养的次数与比例明显多于男同学。而由于学生身份的限制，大家经济能力有限，较少同学自发进行TNR，而是依赖于学校的猫协集资对流浪猫优先进行TNR。</p>
+                    <br>
+
+                    <div style="margin: 1.5rem 0; border: 1px solid #eee; border-radius: 8px; overflow: hidden;">
+                        <iframe src="images/Feeding.html" 
+                                style="width: 80%; height: 400px; border: none; display: block; margin: 0 auto;"
+                                title="本校投喂流浪猫人群性别分布与频率特征">
+                        </iframe>
+                    </div>
+
+                    <div style="text-align: center; margin: 1rem 0;">
+                        <img src="images/Gender_Ratio_of_Rescued_People.png" alt="投喂流浪猫人群性别画像" style="max-width: 20%; border-radius: 8px;">
+                        <p style="margin-top: 10px; font-size: 0.9em; color: #777;">投喂流浪猫人群性别画像</p>
+                    </div>
+
+                    <p>综合其他各方数据，我们进一步勾勒出了救助流浪猫的核心志愿者画像：</p>
+                    <div style="text-align: center; margin: 1rem 0;">
+                        <img src="images/Profile_of_Core_Volunteers.png" alt="核心志愿者画像" style="max-width: 20%; border-radius: 8px;">
+                        <p style="margin-top: 10px; font-size: 0.9em; color: #777;">核心志愿者画像</p>
+                    </div>
+                    <br>
+                    <p>志愿者以30-60岁的女性为主；有稳定收入的职场人士或自由职业者，经济基础扎实，是捐款核心力量，还会垫付绝育费用、提供救助场地；从特质上看，他们均具备强烈爱心与责任心，关注动物福利，愿意投入时间、精力与金钱；但认知层面存在共性短板：多数人了解“领养代替购买”“科学绝育”等基础理念，却对TNR专业操作流程、术后护理要点等细节知识掌握不足。</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i>流浪猫救助的现实困境
+                </div>
+                <div class="card-body">
+                    <p>无论是专业组织的“小而散”困境，还是普通公众的“认知+经济”局限，最终都指向了流浪猫救助的核心难题——理念与落地之间的巨大鸿沟，尤其是被广泛认可的TNR模式，推行过程中更是阻力重重。​</p>
+                    <br>
+                    <p>从成本来看，TNR绝非“抓了绝育放归就结束”：抓捕环节需要专业诱捕笼（150-300元/个），警惕性高的流浪猫还需多次尝试或雇佣专业人员；绝育环节包含术前体检（100-150元/只）、基础手术费（公猫150-200元/只，母猫250-350元/只）、术后消炎护理用品（50-100元/只），单只基础费用就达350-500元；若流浪猫患病或术后感染，治疗费用会飙升至数千元/只。​</p>
+                    <br>
+                    <p>从执行主体来看，国内TNR仍以民间救助者和小型组织为主，缺乏政府系统性支持：资金来源不稳定，受社会关注度、季节影响大；物资常因资金不足断供，诱捕笼、临时猫舍、投喂粮等缺口明显；人力上无专职工作人员，全靠志愿者兼职，长期高负荷易导致人员流失。​
+再叠加流浪猫的庞大基数，现有救助模式显然难以覆盖全部需求。专业组织“缺钱缺人缺统筹”，普通公众“有爱心缺能力缺知识”，双重困境让TNR虽“叫好”却难“叫座”，流浪猫救助最终陷入“越救越多、越救越难”的循环，理念与现实的落差亟待填补。</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 终极教程部分 -->
+    <section id="solution">
+        <div class="container">
+            <div class="section-title">
+                <h2>终极教程：怎样爱猫才"有效"？</h2>
+            </div>
+            
+            <div class="grid">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-user" style="margin-right: 10px;"></i>个人层面：做"理性铲屎官"
+                    </div>
+                    <div class="card-body">
+                        <ol style="padding-left: 1.5rem;">
+                            <li><strong>不盲目弃养</strong>：养宠前做好评估，别随便弃养！养之前想清楚，生病、变老都要负责，这是从源头减少流浪猫的关键。</li>
+                            <li><strong>规范投喂与绝育</strong>：若发现流浪猫，投喂要讲方法！看到流浪猫别瞎喂，先尝试联系救助组织做TNR——不然喂得越饱，它们繁殖越快！</li>
+                            <li><strong>了解科学TNR过程</strong>：如若自行替流浪猫绝育，避免步粉丝头子“后尘”，清楚TNR并不是“放归了之”，而需要科学疗养才可放回野外。</li>
+                            <li><strong>理性领养</strong>：优先选择领养代替购买！救助站的猫大多绝育、驱虫完了，性格还一般更亲人！</li>
+                        </ol>
+                        <div style="margin-top: 1.5rem; padding: 1rem; background-color: rgba(255, 140, 66, 0.1); border-radius: 8px;">
+                            <p><i class="fas fa-lightbulb" style="color: #FF8C42; margin-right: 10px;"></i><strong>额外提醒：</strong>千万别随便长期喂养路边或小区里的散养流浪猫呀！最好先看流浪猫是否有剪耳标志，确认其是否已经绝育，要是长期喂了没绝育的流浪猫，充足的食物会让它们繁殖得更快，既可能让更多小猫流浪受苦，还会给邻居生活和周边环境添负担，咱们的好心可就变了味儿啦！</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-sitemap" style="margin-right: 10px;"></i>组织层面：标准化+透明化
+                    </div>
+                    <div class="card-body">
+                        <p>救助组织作为流浪猫救助的核心力量，需以 “标准化 + 透明化” 双轮驱动提升救助效能。<br><br>在标准化建设上，要搭建全流程闭环管理体系：流浪猫抓捕环节需配备专业诱捕工具与防护装备，避免抓捕过程中动物受伤或人员被抓伤；接收后必须开展基础体检、传染病筛查、驱虫等健康评估，建立个体救助档案；绝育手术需对接合规宠物医院，明确术前检查、手术规范及术后护理标准，确保流浪猫术后5-7天静养恢复；领养环节要制定严格的审核流程，包括领养人经济状况、居住环境、养宠理念等评估，同时提供后续跟踪指导，降低二次遗弃风险。<br><br>在透明化运营上，需建立公开公示机制：通过官方公众号、小程序等平台，定期披露捐款收支明细、救助物资入库与发放记录，以及阶段性救助成效数据（如绝育猫数量、成功领养数、流浪猫存活率等）。同时可设置爱心反馈通道，及时回应捐赠者疑问，让每一笔善款的去向都清晰可溯。<br><br>标准化流程能保障救助质量，透明化运营能赢得公众信任，二者结合既能避免资源浪费与流程混乱，也能吸引更多人参与支持，让救助力量形成可持续的良性循环。</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-landmark" style="margin-right: 10px;"></i>政策层面：构建"协同治理体系"
+                    </div>
+                    <div class="card-body">
+                        <ul style="padding-left: 1.5rem;">
+                            <li>借鉴上海嘉定、广州越秀等试点经验，将TNR纳入城市公共卫生管理体系</li>
+                            <li>给宠物建档，给主人立规矩："一人一档、一宠一卡"，电子档+实体ID牌双保险</li>
+                            <li>电子档+实体ID牌双保险，确保责任到人</li>
+                            <p>a.主人信息：姓名、身份证、住址都要登，租房的得要房东同意证明，责任到人；<br>b.签承诺书：养不了了要找社区帮忙安置，弃养、虐待要罚款，还得记入失信名单；<br>c.宠物信息：品种、年龄、疫苗记录、绝育情况都写上，脖子上挂个带联系方式的ID牌，丢了也能找回来。</p>
+                        </ul>
+                        <div style="text-align: center; margin: 1.5rem 0;">
+                            <img src="images/ID_Card.png" alt="猫咪身份识别卡示例：包含主人和宠物信息" style="max-width: 300px; width: 100%; border-radius: 8px;">
+                            <p style="margin-top: 10px; font-weight: 600;">猫猫ID卡示例</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 收束故事 -->
+    <section style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: white;">
+        <div class="container">
+            <div class="story-box" style="background-color: rgba(255,255,255,0.95); color: #333;">
+                <h3 style="color: var(--primary-dark);"><i class="fas fa-heart" style="color: #FF8C42; margin-right: 10px;"></i>小白的结局</h3>
+                <p>再次睁开眼，我躺在熟悉的病房里。</p>
+                <p>窗外，粉丝头子红着眼圈对我挥手，嘴里念叨着"对不起"——他终于知道，自以为的善举差点害死我。</p>
+                <p>我的粉丝群，一夜之间变成了"小白救助协会"。</p>
+                <p>大家凑钱给我治病，轮流来陪我。</p>
+                <p>花了大价钱治疗，又寄养了两个月后，我终于恢复了往日的活力。</p>
+                <p style="font-style: italic; margin-top: 1rem;">害，人类这种生物，笨笨的，但真的很温暖。他们是益虫！</p>
+            </div>
+
+            <div class="cat-images" style="justify-content: center; margin-bottom: 2rem;">
+                <img src="images/story6.png" class="cat-img" alt="小白康复中的状态" style="border-color: #FFD166;">
+                <img src="images/story7.png" class="cat-img" alt="粉丝们探望小白" style="border-color: white;">
+                <img src="images/story8.png" class="cat-img" alt="小白恢复健康后的样子" style="border-color: #FFD166;">
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <h3>流浪猫问题，需要每个人的理性关注与行动</h3>
+                <p style="margin: 1.5rem 0;">没有遗弃，就没有伤害。科学救助，理性关爱。</p>
+                <a href="#story" class="btn" style="background-color: white; color: #FF8C42;">回到开头</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于本项目</h3>
+                    <p>这是一份基于真实调研与数据分析的数据新闻作品。我们尝试通过科学视角，呈现中国流浪猫问题的真实状况，并探讨人道、可持续的解决方案。我们相信，关注本身就是改变的开始，愿这份努力能唤起更多对流浪猫问题的科学认知与理性关怀。</p>
+                    <p>数据来源：多平台内容调研、问卷调查、公开资料整理。</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="#story">小白的故事</a></li>
+                        <li><a href="#data">数据放大镜</a></li>
+                        <li><a href="#debate">绝育VS捕杀</a></li>
+                        <li><a href="#rescue">爱的供养</a></li>
+                        <li><a href="#solution">终极教程</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>祈愿</h3>
+                    <p>愿每一只流浪的它，都能被这世界温柔以待。🐾</p>
+                    <p><i class="fas fa-envelope" style="margin-right: 10px;"></i> Together, we can make a change.</p>
+                    <div style="margin-top: 1.5rem;">
+                        <a href="#" style="color: white; margin-right: 15px;"><i class="fab fa-weibo fa-lg"></i></a>
+                        <a href="#" style="color: white; margin-right: 15px;"><i class="fab fa-weixin fa-lg"></i></a>
+                        <a href="#" style="color: white;"><i class="fab fa-github fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2025 流浪猫数据新闻项目 </p>
+                <p>本页面为演示用途，部分数据与案例已做匿名化处理</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 移动端菜单切换
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const mobileNav = document.getElementById('mobileNav');
+            mobileNav.classList.toggle('active');
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('nav a, .btn').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId.startsWith('#')) {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // 移动端点击后关闭菜单
+                        const mobileNav = document.getElementById('mobileNav');
+                        mobileNav.classList.remove('active');
+                    }
+                }
+            });
+        });
+        
+        // 卡片悬停效果增强
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transition = 'all 0.3s ease';
+            });
+        });
+        
+        // 页面加载动画
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+        
+        // 动态更新年份
+        document.addEventListener('DOMContentLoaded', function() {
+            const yearElement = document.querySelector('.copyright p');
+            if (yearElement) {
+                const currentYear = new Date().getFullYear();
+                yearElement.innerHTML = yearElement.innerHTML.replace('2023', currentYear);
+            }
+        });
+    </script>
+</body>
+</html>

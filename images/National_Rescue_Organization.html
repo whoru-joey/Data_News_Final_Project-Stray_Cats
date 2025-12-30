@@ -1,0 +1,212 @@
+<!--
+	此示例下载自 https://echarts.apache.org/examples/zh/editor.html?c=bar-polar-real-estate&code=7VZLTxxHEL4j8R9a8mFAwbCzzhJYJ5EgGDmSrRzIDXEYdnqXUWanVz29YYm1UmxMeMSY2DHBCXkYBWOIEgLGGMwj_Bl61nvKX0j1TPfM7ANMZCmn9GFUW11V_XV9VV2bIY7LkGkwA32AhltbEBpOdCA9MdKh5FQkXnmTmGwq6v-LFxT1kdaWkautLV1dqEAxYxaml62cQyhubQmYyligdAVXGr-3dHrwO9-_o3Vo_P5adWldyq9O-N7PgXy6P-ft7gWyt7fNf9yRNqvPXp9IG7664b14KuUHR_zhPW93ozL7KtBUp-f5wVdSXjzxHktLIT__XkaePeF_qVNmvqlOHsvTj5f59nYgV9YWQlQC4dSkjHPnz-rkfiC_XlmpPlYIv53hW4-8Q3kpcYuFX5V8n88vSbP5WBJAuXlbhv3pIX--LMN-HR1d-WWHb77kB3dlqJ0tvjkr5e1FvvpCyn-sedtKv_Sk-mhFhnp6Etkf7URhF56EeYbchhnjU-t8-dj78lkXn3p5evidJtgNmBw16HVs5cYYkJlKgFpt2EL5CTWcHP50DOcx7N8SFZIhNqHpQEaITRRwGmm25WCDan4JIVRKo4QUJyKxlEwjXalBVno_4BAjBTcdtL5Yt0g262ImrNSJ2qXBwYG-_l6t3AEGjYadqZhpNtvbm-wRpg2Geo1ZTzKJtXIYECofoXJrS9nPBCkwizjq5sxiNlxW3RyXIJhK7e5tb_c3Prdemd3wFh_wuY3K4d3K4TSfAQYmVV6EyxCbiAUJ06ldGkh29-rXNIkDIMDH97NxDjtm6OKOkfE0YrSIVVRSAP9RwhjJq5PESwrZ1LzFrer0ghb09gUBNCLIUSs63z9OTySibSgRG_eVLOCvtioyBsM5QidqUQVvh1QZ4HbDGMV2M0R9iVQyOdAMESPEZhYAOSspWULzBmMY4mSLTsansa1gUCPvtsdPEpVumcBwsNcpIH7smLgE_Ac28AAWKTir3-DlX2DYMkfQO5FWe3-UfniDjGOX_X30gxbfEkGF-XCi0eM6tNl5LvpIWMHtElOQAgStm_ksR0nRMT-KOmQwda1bgwaRJoSamMa2-1KJhNgW6wI10dP_bkq_AgzI1UAENUyr6EryA1WB2IZ4IIJfLqaQrLCzwyNkicDzo6oDIYvhfD2UCAyDt8gFmrDDNLWrUqFqS3w780ahLSLdjPEdsmkCFSHD5fYwSoZAwiwH6nZowgU0cKx_nQijyyDroL5pOeimUYptWDYgC4qwlqdz7_xvcUM9XH4L-I6RFxDku_DmW51LSf2I6PT10dscsYPzhTHD9Ysk2j4rev2MUavprFErNnPUis2e0Co2g0Kz2CyqAVA_k9Q6aza9B61VM5saHOKjR_aiGD11Dv4MUivKYfDOGSYZ77eLEEKvBR1sqVanuVGjLZmCkah3wweQwnxsD_tG9nBMuFCx_pcNmhSFHv47ebtm7fscUyOHmzdrqPxC5DSeDSCifPUf&enc=deflate
+	⚠ 请注意，该图表不是 Apache ECharts 官方示例，而是由用户代码生成的。请注意鉴别其内容。
+-->
+<!DOCTYPE html>
+<html lang="en" style="height: 100%">
+<head>
+  <meta charset="utf-8">
+</head>
+<body style="height: 100%; margin: 0">
+  <div id="container" style="height: 100%"></div>
+
+  
+  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  
+  <!-- Uncomment this line if you want to dataTool extension
+  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5/dist/extension/dataTool.min.js"></script>
+  -->
+  <!-- Uncomment this line if you want to use gl extension
+  <script type="text/javascript" src="https://echarts.apache.org/zh/js/vendors/echarts-gl/dist/echarts-gl.min.js"></script>
+  -->
+  <!-- Uncomment this line if you want to echarts-stat extension
+  <script type="text/javascript" src="https://echarts.apache.org/zh/js/vendors/echarts-stat/dist/ecStat.min.js"></script>
+  -->
+  <!-- Uncomment this line if you want to echarts-graph-modularity extension
+  <script type="text/javascript" src="https://echarts.apache.org/zh/js/vendors/echarts-graph-modularity/dist/echarts-graph-modularity.min.js"></script>
+  -->
+  <!-- Uncomment this line if you want to use map
+  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@4.9.0/map/js/world.js"></script>
+  -->
+  <!-- Uncomment these two lines if you want to use bmap extension
+  <script type="text/javascript" src="https://api.map.baidu.com/api?v=3.0&ak=YOUR_API_KEY"></script>
+  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5/dist/extension/bmap.min.js"></script>
+  -->
+
+  <script type="text/javascript">
+    var dom = document.getElementById('container');
+    var myChart = echarts.init(dom, null, {
+      renderer: 'canvas',
+      useDirtyRect: false
+    });
+    var app = {};
+    
+    var option;
+
+    const data = [
+  [0, 10],
+  [0, 5],
+  [0, 3],
+  [0, 3],
+  [0, 3],
+  [0, 2],
+  [0, 2],
+  [0, 1],
+  [0, 1],
+  [0, 1],
+  [0, 1],
+  [0, 1],
+  [0, 1],
+  [0, 1],
+  [0, 1],
+  [0, 1],
+  [0, 1],
+  [0, 1],
+  [0, 1],
+  [0, 1],
+  [0, 1],
+  [0, 1],
+  [0, 1],
+  [0, 1],
+  [0, 1],
+  [0, 1],
+  [0, 1],
+  [0, 1],
+  [0, 1],
+  [0, 1],
+  [0, 1],
+  [0, 1],
+  [0, 1],
+  [0, 1],
+  [0, 11]
+];
+// prettier-ignore
+const cities = ['北京市','厦门市','广州市','上海市','深圳市','大连市','天津市','呼和浩特市','重庆市','长春市','长沙市','承德市','成都市','佛山市','福州市','广元市','邯郸市','衡阳市','哈尔滨市','海口市','济南市','南京市','南宁市','青岛市','苏州市','石家庄市','泰安市','汕头市','武汉市','无锡市','西安市','漳州市','珠海市','大庆市','全国性/其他'];
+const barHeight = 50;
+
+const lightOrangeTheme = {
+  color: {
+    type: 'linear',
+    x: 0,
+    y: 0,
+    x2: 1,
+    y2: 0,
+    colorStops: [
+      {offset: 0, color: '#FFDAB9'},   
+      {offset: 0.5, color: '#ff9928'}, 
+      {offset: 1, color: '#ff822e'}   
+    ]
+  }
+};
+
+option = {
+  title: {
+    text: '全国流浪动物救助组织分布',
+    textStyle: {
+      color: '#D2691E' 
+    }
+  },
+  legend: {
+    show: true,
+    top: 'bottom',
+    data: ['数量'],
+    textStyle: {
+      color: '#D2691E'  
+    }
+  },
+  grid: {
+    top: 100
+  },
+  angleAxis: {
+    type: 'category',
+    data: cities,
+    axisLabel: {
+      color: '#A0522D'  
+    }
+  },
+  tooltip: {
+    show: true,
+    formatter: function (params) {
+      const id = params.dataIndex;
+      return (
+        cities[id] +
+        '<br>Lowest：' +
+        data[id][0] +
+        '<br>Highest：' +
+        data[id][1] 
+      );
+    },
+    backgroundColor: '#FFF5E6',  
+    borderColor: '#FFA500',      
+    textStyle: {
+      color: '#8B4513'         
+    }
+  },
+  radiusAxis: {},
+  polar: {},
+  series: [
+    {
+      type: 'bar',
+      itemStyle: {
+        color: 'transparent'
+      },
+      data: data.map(function (d) {
+        return d[0];
+      }),
+      coordinateSystem: 'polar',
+      stack: 'Min Max',
+      silent: true
+    },
+    {
+      type: 'bar',
+      data: data.map(function (d) {
+        return d[1] - d[0];
+      }),
+      coordinateSystem: 'polar',
+      name: '数量',
+      stack: 'Min Max',
+      itemStyle: {
+        color: lightOrangeTheme.color  
+      },
+      emphasis: {  
+        itemStyle: {
+          color: {
+            type: 'linear',
+            x: 0,
+            y: 0,
+            x2: 1,
+            y2: 0,
+            colorStops: [
+              {offset: 0, color: '#FFD700'},   
+              {offset: 1, color: '#FFA500'}    
+            ]
+          },
+          shadowBlur: 10,
+          shadowColor: 'rgba(255, 165, 0, 0.5)'
+        }
+      }
+    },
+    {
+      type: 'bar',
+      itemStyle: {
+        color: 'transparent'
+      },
+      data: data.map(function (d) {
+        return d[2] - barHeight;
+      }),
+      coordinateSystem: 'polar',
+      stack: 'Average',
+      silent: true,
+      z: 10
+    },
+  ]
+};
+
+    if (option && typeof option === 'object') {
+      myChart.setOption(option);
+    }
+
+    window.addEventListener('resize', myChart.resize);
+  </script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!--
+	此示例下载自 https://echarts.apache.org/examples/zh/editor.html?c=bar-stack-normalization&code=fVRNb9NAEL1X6n8YCVV2iOXaaWlTpy1C4khPPXAwPmzsdbLBH9F6TRuqSsCx4gASRQiQOAECJDigihv_Ju7fYHbXdlJUkJI4npl982bes8M8KwRwcnSXCAJ74K-uAPhuz960YAs_rt23YGPbvhVYKtPftjG8g9mNvt3Dgp5OBYPVFY0lckGSBk2G45yDmVABDCPOAC-7TUPfCeyEZiMxHkC3yzpwIpvI2qJMVbW8bwEmGmCyAFg6PalPgzrb3Wt7TAKfSR4Ap_Kn5WdPy2JsYnEHk5hqBgjzJOeFZG_ciOnQ3doxLDDgRhyHfXdoSKimtKCcUVUqkY3qzQ9DrcmYv_gk_wV2SqammZGUWlCwqAN7-5olp6LkWcNYFei_YjalHhhDwjUUjiNI-BBDingTxPx9FokxxqUEa02cCZoeilmCGDU26IG8ei4facBafVOvL9CVpzVGQoY0WTpfjPMjDwQvG45KkpQIQRHWnBJO0kKNdkDE2OZ5mUV11H5EkpLCTXAdx-nAOl6hC8aacbVjhHJ4rWDIsF5cZEGkt9Y0btXzMRHALhoCbuPXgwjRr2b1mY5SXkosdV5dyaeC5Rlqpua7shvFZsRZ1A6f0Fjgijfa_XI2GsvIZhsZ5kLkKYbchQroDkFYdk8vUm5OkVDZhI5otuhQ0ISGgkYHeYSaxSQplmqP7xyzoi2trRESQUc5nzXN9PJ8Y_7xZ_Xk8_z72-r9h-rsfP76WXXxtLr4evn8mzTw5atf_0vr09W73zq3Xp2_nJ99uQbh3yX6FQFAkHQ9eushlqFZ0AweOK2JOKolcKJFZMlWcZmFUihTOah9ttU5_eyoRO1g2Ic--kCHinJYCM6ykelYsNmRhnuQGXj5O405TwfV62HZkZJLJg7ZY-Tn9mq3LoSZXSeMQmpUuW4JS-MZJ6r6tH0SFtj6pYJ-HfwB&enc=deflate
+	⚠ 请注意，该图表不是 Apache ECharts 官方示例，而是由用户代码生成的。请注意鉴别其内容。
+-->
+<!DOCTYPE html>
+<html lang="en" style="height: 100%">
+<head>
+  <meta charset="utf-8">
+</head>
+<body style="height: 100%; margin: 0">
+  <div id="container" style="height: 100%"></div>
+
+  
+  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  
+  <!-- Uncomment this line if you want to dataTool extension
+  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5/dist/extension/dataTool.min.js"></script>
+  -->
+  <!-- Uncomment this line if you want to use gl extension
+  <script type="text/javascript" src="https://echarts.apache.org/zh/js/vendors/echarts-gl/dist/echarts-gl.min.js"></script>
+  -->
+  <!-- Uncomment this line if you want to echarts-stat extension
+  <script type="text/javascript" src="https://echarts.apache.org/zh/js/vendors/echarts-stat/dist/ecStat.min.js"></script>
+  -->
+  <!-- Uncomment this line if you want to echarts-graph-modularity extension
+  <script type="text/javascript" src="https://echarts.apache.org/zh/js/vendors/echarts-graph-modularity/dist/echarts-graph-modularity.min.js"></script>
+  -->
+  <!-- Uncomment this line if you want to use map
+  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@4.9.0/map/js/world.js"></script>
+  -->
+  <!-- Uncomment these two lines if you want to use bmap extension
+  <script type="text/javascript" src="https://api.map.baidu.com/api?v=3.0&ak=YOUR_API_KEY"></script>
+  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5/dist/extension/bmap.min.js"></script>
+  -->
+
+  <script type="text/javascript">
+    var dom = document.getElementById('container');
+    var myChart = echarts.init(dom, null, {
+      renderer: 'canvas',
+      useDirtyRect: false
+    });
+    var app = {};
+    
+    var option;
+
+    const rawData = [
+  [12.4, 6, 61.8, 37.5],
+  [87.6, 94, 38.2, 62.5],
+];
+const totalData = [];
+for (let i = 0; i < rawData[0].length; ++i) {
+  let sum = 0;
+  for (let j = 0; j < rawData.length; ++j) {
+    sum += rawData[j][i];
+  }
+  totalData.push(sum);
+}
+
+const colors = ['#feb169', ' #ffc81b'];
+
+const series = [
+  '是',
+  '否',
+].map((name, sid) => {
+  return {
+    name,
+    type: 'bar',
+    stack: 'total',
+    barWidth: '62.5%',
+    itemStyle: {
+      color: colors[sid % colors.length]
+    },
+    label: {
+      show: true,
+      formatter: (params) => Math.round(params.value * 1000) / 10 + '%'
+    },
+    data: rawData[sid].map((d, did) =>
+      totalData[did] <= 0 ? 0 : d / totalData[did]
+    )
+  };
+});
+
+option = {
+  color: colors,
+  grid: {
+    left: '3%',
+    right: '4%',
+    bottom: '15%',
+    containLabel: true
+  },
+  legend: {
+    selectedMode: false
+  },
+  xAxis: {
+    type: 'category',
+    data: ['女性定期投喂流浪猫', '男性定期投喂流浪猫', '女性曾投喂/救助流浪猫', '男性曾投喂/救助流浪猫'],
+    axisLabel: {
+      interval: 0,
+      rotate: 0,
+      formatter: function(value) {
+        return value.length > 8 ? value.substring(0, 4) + '\n' + value.substring(4) : value;
+      },
+      fontSize: 12
+    }
+  },
+  yAxis: {
+    type: 'value',
+    axisLabel: {
+      formatter: '{value}%'
+    }
+  },
+  series
+};
+
+    if (option && typeof option === 'object') {
+      myChart.setOption(option);
+    }
+
+    window.addEventListener('resize', myChart.resize);
+  </script>
+</body>
+</html>

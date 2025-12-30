@@ -1,0 +1,117 @@
+<!--
+	此示例下载自 https://echarts.apache.org/examples/zh/editor.html?c=pie-padAngle&code=xVRNi9NAGL4L_ocBkbRQShIa2-3iQT2IUFhwDwpLD5PkTTqQzoSZSesqC-5N8D941IOINxF_j-7-Dd_JV6epAfewbClJZt7neb_mfUbkmglOHpN39-8RooXINMvn1QrXkqUpyDlxmIa1YzYvRuaZQQo83uEEcpzgoVMajTnRuBEB1yAtmgLJQM3JWQWr2YRwugbEX72__PPrc-ME3Z7nZjtnsNuTNGaFceFMXIxHnCm-lq2ZbgSLFzSE7GQDMqOYV0IzBS0gp_ETnmboN2j3THGn-txstikREgoZg3xZx_PcFk5IJDKBXUkKHpn2DXIq6VoNbTYhGyor4IIpjR2ui25-HLYEohWVWo1TSfMVi8YLxoHK56ZGbN3AHRH8e-Wzw8bmEZEkCrDPaK0Tch4kydGRP3Ow3wjpp6BPizLzfUDKAWM5tGq-zZyjmRfeMOfQ8_07zTmZukmV8_-mDK4XIKML7-Zvr5fH9kqCLiTfDdVZNXfjmGr6gsfwxoa3cSrplbI0utibcbUS265CUCNCMTPX-xLe9wXrfEUVQ2VY7g4DNCG0LOwIhCSC61P2FiU3sZVVGV4BS1fmBglFFrfB7fB9ojXxaCy2T7MCu74n2sZ0Uh7Oa3Oeh8Zn9XHJNKQDPwhwLAK_HAx3HAztVHraa0arr8WHFHNy7XVYzc6GZgV6mHqPRs29eP3l-9WnSzNs_wB6E5yyGvj757frrx_7gC5W0dy0Pz50PC6rj7Is_L44_gs&enc=deflate
+	⚠ 请注意，该图表不是 Apache ECharts 官方示例，而是由用户代码生成的。请注意鉴别其内容。
+-->
+<!DOCTYPE html>
+<html lang="en" style="height: 100%">
+<head>
+  <meta charset="utf-8">
+</head>
+<body style="height: 100%; margin: 0">
+  <div id="container" style="height: 100%"></div>
+
+  
+  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  
+  <!-- Uncomment this line if you want to dataTool extension
+  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5/dist/extension/dataTool.min.js"></script>
+  -->
+  <!-- Uncomment this line if you want to use gl extension
+  <script type="text/javascript" src="https://echarts.apache.org/zh/js/vendors/echarts-gl/dist/echarts-gl.min.js"></script>
+  -->
+  <!-- Uncomment this line if you want to echarts-stat extension
+  <script type="text/javascript" src="https://echarts.apache.org/zh/js/vendors/echarts-stat/dist/ecStat.min.js"></script>
+  -->
+  <!-- Uncomment this line if you want to echarts-graph-modularity extension
+  <script type="text/javascript" src="https://echarts.apache.org/zh/js/vendors/echarts-graph-modularity/dist/echarts-graph-modularity.min.js"></script>
+  -->
+  <!-- Uncomment this line if you want to use map
+  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@4.9.0/map/js/world.js"></script>
+  -->
+  <!-- Uncomment these two lines if you want to use bmap extension
+  <script type="text/javascript" src="https://api.map.baidu.com/api?v=3.0&ak=YOUR_API_KEY"></script>
+  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5/dist/extension/bmap.min.js"></script>
+  -->
+
+  <script type="text/javascript">
+    var dom = document.getElementById('container');
+    var myChart = echarts.init(dom, null, {
+      renderer: 'canvas',
+      useDirtyRect: false
+    });
+    var app = {};
+    
+    var option;
+
+    option = {
+  tooltip: {
+    trigger: 'item'
+  },
+  legend: {
+    top: '5%',
+    left: 'center'
+  },
+  series: [
+    {
+      name: '态度',
+      type: 'pie',
+      radius: ['40%', '70%'],
+      avoidLabelOverlap: false,
+      padAngle: 5,
+      itemStyle: {
+        borderRadius: 10,
+        color: function(params) {
+          var colorList = [
+            new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+              { offset: 0, color: '#ff9928' },   
+              { offset: 1, color: '#ff822e' }   
+            ]),
+            new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+              { offset: 0, color: '#ffc81b' },   
+              { offset: 1, color: '#ffb122' }   
+            ]),
+            new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+              { offset: 0, color: '#fff70f' },  
+              { offset: 1, color: '#ffe015' }
+              
+            ])
+          ];
+          return colorList[params.dataIndex];
+        }
+      },
+      label: {
+        show: false,
+        position: 'center'
+      },
+      emphasis: {
+        label: {
+          show: true,
+          fontSize: 40,
+          fontWeight: 'bold'
+        },
+        itemStyle: {
+          shadowBlur: 10,
+          shadowOffsetX: 0,
+          shadowColor: 'rgba(255, 152, 0, 0.5)'
+        }
+      },
+      labelLine: {
+        show: false
+      },
+      data: [
+        { value: 716, name: '积极' },
+        { value: 141, name: '中立' },
+        { value: 100, name: '消极' },
+      ]
+    }
+  ]
+};
+
+    if (option && typeof option === 'object') {
+      myChart.setOption(option);
+    }
+
+    window.addEventListener('resize', myChart.resize);
+  </script>
+</body>
+</html>
